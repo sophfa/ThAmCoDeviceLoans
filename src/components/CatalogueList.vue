@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import { fetchCatalogue, type Product } from "../services/catalogueService";
+import { fetchCatalogue, type Product } from "../services/CatalogueService";
 
 const products = ref<Product[]>([]);
 const loading = ref(true);
@@ -9,6 +9,7 @@ const error = ref<string | null>(null);
 onMounted(async () => {
   try {
     products.value = await fetchCatalogue();
+    console.log("Fetched products:", products.value);
   } catch (e: any) {
     error.value = e.message;
   } finally {
@@ -25,6 +26,12 @@ onMounted(async () => {
 
     <div v-if="!loading && !error" class="grid">
       <div v-for="p in products" :key="p.id" class="card">
+        <img
+          class="image-class"
+          :src="p.imageUrl"
+          :alt="p.name"
+          style="max-width: 100%; height: auto"
+        />
         <h2>{{ p.name }}</h2>
         <p><strong>Category:</strong> {{ p.category }}</p>
         <p><strong>Price:</strong> £{{ p.price }}</p>

@@ -13,6 +13,7 @@ import ProfileView from "../views/ProfileView.vue";
 import LoginView from "../views/LoginView.vue";
 import SignupView from "../views/SignupView.vue";
 import { useAuth } from "../composables/useAuth";
+import ProductPage from "../views/ProductPage.vue";
 
 const routes = [
   { path: "/", name: "home", component: HomeView },
@@ -23,6 +24,8 @@ const routes = [
     component: ReservationsView,
     meta: { requiresAuth: true },
   },
+  { path: "/product/:id", name: "product", component: ProductPage },
+
   {
     path: "/favourites",
     name: "favourites",
